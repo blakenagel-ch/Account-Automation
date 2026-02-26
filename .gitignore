@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Credentials and sensitive files
+credentials/google_api_key.json
+credentials/snowflake_config.py
+
+# generated data
+cached_data/*.csv
+assignments_csvs/*.csv
+cold_warm_designations/*.csv
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
+.DS_Store
+

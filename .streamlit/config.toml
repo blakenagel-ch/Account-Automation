@@ -1,0 +1,6 @@
+[theme]
+primaryColor="#4A90E2"          # Accent blue (can match buttons, highlights)
+backgroundColor="#1B1F3B"       # Dark navy background
+secondaryBackgroundColor="#2C2F4A"  # Slightly lighter navy for panels/sidebars
+textColor="#FFFFFF"             # White text
+font="sans serif"
