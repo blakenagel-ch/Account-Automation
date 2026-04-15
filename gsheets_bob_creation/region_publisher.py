@@ -5,6 +5,7 @@ from __future__ import annotations
 import time
 import re
 import pandas as pd
+import math
 
 from .gsheet_tab_creator import get_gspread_client, generate_account_tab
 from account_logic.rep_distance import build_zip_distance_lookup
@@ -60,6 +61,21 @@ def publish_all_regions(
         # -----------------------
         # TAB 1: All Accounts In Region
         # -----------------------
+
+        if region == "All Regions":
+            num_chunks = 3
+            chunk_size = math.ceil(len(df) / num_chunks) if len(df) else 1
+
+            for i in range(num_chunks):
+                chunk = df.iloc[i * chunk_size:(i + 1) * chunk_size].copy()
+                if not chunk.empty:
+                    safe_upload_tab(
+                        sh=sh,
+                        title=f"All Accounts In Region {i+1}",
+                        df=chunk
+                    )
+            return
+
         in_region_mask = region_in_covering(df["Region"], region)
         region_accounts = df[in_region_mask].copy()
         safe_upload_tab(sh=sh, title="All Accounts In Region", df=region_accounts)

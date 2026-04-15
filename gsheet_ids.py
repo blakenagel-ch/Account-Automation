@@ -1,10 +1,14 @@
 REGION_TO_SHEET_ID = {
 
+    "All Regions": "1SIf0htIRrCglWXkiYJgp3MiDS7q3cRzRmugiuHdrTLY",
+
 #Northeast
     # New York
-    "New York City": "1nyTQ05pV2RrgayX_eYcjulo02pBsy3HRPBXMn2dMJnU",
-    "Albany": "1vhPJYxhH3IlvtBfWDNuMKpsvBCofmQtrUiAaR4mRYSM",
-    "Upstate New York": "15go8Cg-aPENR2m_nxM38cqKy3jpVmEvYzYlEfbN6kYw",
+    "NYC West": "1nyTQ05pV2RrgayX_eYcjulo02pBsy3HRPBXMn2dMJnU",
+    "NYC East": "1vsusEL69gq2XfI-7MS1i7PoiwyhsA7QPVdImmVb5b8A",
+    "Eastern New York": "1vhPJYxhH3IlvtBfWDNuMKpsvBCofmQtrUiAaR4mRYSM",
+    "Western New York": "15go8Cg-aPENR2m_nxM38cqKy3jpVmEvYzYlEfbN6kYw",
+    "Long Island": "1VR2zjnfMV234MNii9OHBZUlxloJc8xMerL82o2Eh3JQ",
     # Maryland
     "Baltimore": "1PXZQzVWDvMBHpBtnC4FimI2ENZDyuzM1Ze7eaKcpgsg",
     "Delaware": "1pPAl_5OBOQYpHeMrHVd8I681gdVQYg-ktulwN_zrp0w",
@@ -38,7 +42,11 @@ REGION_TO_SHEET_ID = {
     # Texas
     "Texas - South": "1TpBATkCz9QDi2vHbQzTmeL_h4uAjt6B3zl1RZDLJgJA",
     "Texas - Central": "1hS6FaGiwQYi1tMrlZ-M1NB4PFhtK8Ki0X7cGPvKS9co",
-    "Texas - North": "1CnO40dZAM02mny0Hl1MPnQvej6I4id6Wi8Q-bchXfTQ",
+    "Dallas": "1CnO40dZAM02mny0Hl1MPnQvej6I4id6Wi8Q-bchXfTQ",
+    "Fort Worth": "1vKgYs1vauahTSpHm6nqWvxCbapRLFfRoOraHxeAgFQ4",
+
+    # New Mexico
+    "New Mexico": "1HlazWHTL_qKbEh9Byx-OcxRHw5DS97XBDdlKS2Qp-BY",
 
     # Arizona
     "Arizona - North": "1cZtWlP8XzpY-SkNsfcF2oT0cm-zn8nMQK9fcbetHlY8",
@@ -71,12 +79,14 @@ REGION_TO_SHEET_ID = {
     #Ohio - Central
     "Ohio - Central": "1l6iGe1Ge362SEOyXUNsWPymjmStzyhsz-gj0d_0_Jq4",
     "Ohio - North": "1jvxhPd5iMWcbFH3obhTxhgMHHKAWgQ5c7GQuUzduh5M",
+    "Ohio River Valley": "1A78Qp4iXv0xMhFt3pDbtttGRmSMHatt0ZjrPFgukTbo",
+    "Ohio - South": "1Am7aCipnHjmZZhyhvr9wjZHIfxBmPesXTAWW6VZrpik",
     "Illinois": "19duMIokdWGtai9bJSOuRz0hH6W0_T8OSVPpHkTwVhig",
     #Indiana
     "Indiana": "10oGwpJ-XGe-4VajcsfYSYpJWD5krVPx6fLzlIU62DoE",
 
     #Great Lakes
-    "Great Lakes": "1kwxDzMQhr4Vox_QMgqAQooLBHxtYdvKPM4GQAZW-ry8",
+    "Lake Country": "1kwxDzMQhr4Vox_QMgqAQooLBHxtYdvKPM4GQAZW-ry8",
 
     #Michigan
     "Michigan": "1D5ongOt3kNkt2XLYUyGxfNjdatgwlJncSVxR9aBQDW4",

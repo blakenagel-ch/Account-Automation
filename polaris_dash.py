@@ -38,6 +38,10 @@ st.title("Blake's Dash V4")
 
 col1, col2 = st.columns([1,3])
 
+
+#Print the roster at the bottom in a table view
+st.dataframe(st.session_state.roster_df, width='stretch', hide_index=True)
+
 with col1:
     # Region Gsheet Updater container
     with st.container(border=True):

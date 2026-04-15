@@ -17,25 +17,34 @@ def build_assignments_df(account_df: pd.DataFrame) -> pd.DataFrame:
 
     # ---- Columns we need (new naming) ----
     needed_cols = [
+        "account_name",
         "account_owner_id",
         "account_owner",
+        "previous_owner",
+        "bob_owner",
         "salesforce_account_id",
         "zip",
         "auto_tier_account",
-        "regions_covering",        # NEW (pipe delimited)
+        "regions_covering",
         "availability",
         "zip_latitude",
         "zip_longitude",
-        # NEW metrics
+        "account_type",      # NEW
         "l3m_bps",
         "l3m_opps",
         "l3m_activities",
         "l6m_bps",
         "l6m_opps",
+        "l6m_admits",        # NEW
         "l6m_activities",
+        "l12m_bps",          # NEW
         "all_time_bps",
         "all_time_opps",
+        "all_time_admits",   # optional if you ever use it
         "all_time_activities",
+        "county",
+        "state",
+        "county_fips",
     ]
 
     # If some optional cols don't exist, create them as 0/blank so code won't break
@@ -77,30 +86,47 @@ def build_assignments_df(account_df: pd.DataFrame) -> pd.DataFrame:
         "l6m_bps", "l6m_opps", "l6m_activities",
         "all_time_bps", "all_time_opps", "all_time_activities",
     ]
-    for c in metric_cols:
+    # numeric coercion (include the new ones)
+    for c in ["l6m_bps","l6m_opps","l6m_admits","l12m_bps","all_time_opps"]:
         all_accounts[c] = pd.to_numeric(all_accounts[c], errors="coerce").fillna(0)
 
-    # ---- Compute "pre_l6m" deltas (all-time minus l6m) ----
-    all_accounts["bps_pre_l6m"] = (all_accounts["all_time_bps"] - all_accounts["l6m_bps"]).clip(lower=0)
-    all_accounts["opps_pre_l6m"] = (all_accounts["all_time_opps"] - all_accounts["l6m_opps"]).clip(lower=0)
-    all_accounts["acts_pre_l6m"] = (all_accounts["all_time_activities"] - all_accounts["l6m_activities"]).clip(lower=0)
+    acct_type = all_accounts["account_type"].fillna("").astype(str).str.strip().str.lower()
+    type_bonus = acct_type.isin({
+        "hospital",
+        "outpatient practice",
+        "residential treatment program",
+    }).astype(int) * 10
 
-    # ---- Score: keep your same structure but using new columns ----
     all_accounts["account_score"] = (
-        3.0 * all_accounts["l6m_bps"]
-        + 2.0 * all_accounts["l6m_opps"]
-        + 1.0 * all_accounts["l6m_activities"]
-        + 1.0 * all_accounts["opps_pre_l6m"]
-        + 1.0 * all_accounts["bps_pre_l6m"]
-        + 0.5 * all_accounts["acts_pre_l6m"]
+        5.0 * all_accounts["l6m_bps"]
+        + 3.0 * all_accounts["l6m_opps"]
+        + 2.0 * all_accounts["l6m_admits"]
+        + 2.0 * all_accounts["l12m_bps"]
+        + 1.0 * all_accounts["all_time_opps"]
+        + type_bonus
     )
+
+    # ---- DEBUG EXPORT (after score calculation) ----
+    cols_to_export = [
+    "account_name","salesforce_account_id","account_owner","previous_owner","bob_owner","availability",
+    "account_type","account_subtype","account_score",
+    "l3m_opps","l3m_bps","l3m_admits","l3m_activities",
+    "l6m_opps","l6m_bps","l6m_admits","l6m_activities",
+    "l12m_opps","l12m_bps","l12m_admits","l12m_activities",
+    "all_time_opps","all_time_bps","all_time_admits","all_time_activities",
+    "zip","county","state","county_fips"
+    ]
+
+    existing_cols = [c for c in cols_to_export if c in all_accounts.columns]
+    all_accounts[existing_cols].to_csv("account_export_with_score.csv", index=False)
 
     # Helper: does a pipe-delimited regions_covering include region?
     def region_in_covering(series: pd.Series, region: str) -> pd.Series:
         # exact token match on pipes (avoid "West" matching "Northwest")
         s = series.fillna("").astype(str).str.strip()
         token = region.strip()
-        return s.eq(token) | s.str.contains(rf"(^|\|){re.escape(token)}(\||$)", regex=True)
+        pattern = rf"(?:^|\|){re.escape(token)}(?:\||$)"
+        return s.eq(token) | s.str.contains(pattern, regex=True)
 
     import re
 
